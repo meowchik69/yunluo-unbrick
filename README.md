@@ -160,8 +160,38 @@ stub ran and returned; DA1 is alive and ready
 - `--brom-only` — stop after BROM SLA bypass + `SEND_AUTH` + `SEND_DA` +
   `JUMP_DA`.
 - `--also-slot-b` — additionally flash `boot_b`, `vendor_boot_b`, `dtbo_b`.
+- `--full-stock` — flash the complete stock image set (35 images, ~5.72 GiB:
+  `super`, `cust`, `rescue`, `vbmeta*`, `lk`, `tee`, `gz`, `boot_ab`,
+  `vendor_boot_ab`, etc.) through DA2 using streaming writeflash instead of the
+  minimal `boot_a`/`vendor_boot_a`/`dtbo_a` set. Preloader and userdata are
+  excluded by default (`--flash-preloader`, `--wipe-userdata` to include them;
+  `--wipe-userdata` writes `userdata.img` but does not erase metadata).
+  The minimal mode is live-tested; `--full-stock` uses the same verified
+  writeflash path over the other stock images and is dry-run validated.
+- `--flash-preloader` — with `--full-stock`: also write
+  `preloader`/`preloader_backup` (UFS-LUA0/LUA1).
+- `--wipe-userdata` — with `--full-stock`: also write `userdata.img`.
 - `--no-frames` — disable DA2 TX/RX frame logging.
 - `--log PATH` — custom log path (default `logs/restore_<timestamp>.log`).
+
+### Full stock firmware flash (all files)
+
+If a user wants to rewrite the whole firmware package, two options:
+
+1. **Fastboot (official stock scripts, recommended for a complete wipe):**
+   after the restore script has cleared `misc` and restored boot, power-cycle,
+   hold **Volume Down** to enter fastboot, verify `fastboot getvar product`
+   is `yunluo` and `unlocked: yes`, then run from the extracted stock firmware
+   directory:
+   - `bash flash_all_except_storage.sh` — all stock partitions, keeps userdata;
+   - `bash flash_all.sh` — all stock partitions, wipes userdata/metadata.
+
+   These scripts flash `preloader_ab`, `super`, `cust`, `rescue`, `vbmeta*`,
+   `lk`, `tee`, `logo`, `gz`, `boot`, `vendor_boot`, etc.
+2. **Without fastboot — DA2 full-stock mode:**
+   run the restore script with `--full-stock` (add `--flash-preloader` /
+   `--wipe-userdata` if truly everything is required). All images are streamed
+   from disk; `super.img` is never loaded into RAM.
 
 ## Scope and safety notes
 

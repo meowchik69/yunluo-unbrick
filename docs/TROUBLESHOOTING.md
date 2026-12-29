@@ -96,10 +96,17 @@ write; the boot result is the final verification.
 
 The script clears `0x1000` bytes from offset `0x8000` (both BCB and bootctrl).
 
-## Large images / memory
+## Large images / memory / full stock flash
 
 The script streams image files chunk-by-chunk and does not load `super.img` into
 RAM. The default restore writes only `boot_a`, `vendor_boot_a`, `dtbo_a`
-(about 128 MiB). Full `super.img` is not flashed because `super` was untouched
-in the target scenario; use fastboot or a dedicated streaming full-stock flow if
-you need to rewrite it.
+(about 128 MiB).
+
+For a complete stock rewrite:
+- `--full-stock` writes all 35 stock images (about 5.72 GiB, including
+  `super.img`), both slots, preloader and userdata excluded unless
+  `--flash-preloader` / `--wipe-userdata` are given. This uses the same
+  `write_flash_noraw` path as the live-tested minimal restore.
+- Or use the stock Xiaomi fastboot scripts (`flash_all_except_storage.sh` /
+  `flash_all.sh`) from fastboot after the minimal restore. They also flash
+  preloader and handle metadata/userdata erase. `flash_all.sh` wipes userdata.

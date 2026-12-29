@@ -230,8 +230,13 @@ Only the partitions modified by the earlier mainline experiment are restored:
 | `vendor_boot_a` | `vendor_boot.img` | `0x27100000` | `0x4000000` (64 MiB) |
 | `dtbo_a` | `dtbo.img` | `0x2c900000` | `0xcbb0` (padded to `0xcc00`) |
 
-`super`, `userdata`, `vbmeta*`, preloader and LK are untouched. `--also-slot-b`
-can optionally flash `boot_b`, `vendor_boot_b`, `dtbo_b` with the same images.
+`super`, `userdata`, `vbmeta*`, preloader and LK are untouched in the default
+mode. `--also-slot-b` can optionally flash `boot_b`, `vendor_boot_b`, `dtbo_b`
+with the same images. `--full-stock` instead builds the complete 35-image stock
+set (both slots, `super`, `cust`, `rescue`, `vbmeta*`, `lk`, `tee`, `gz`, ...),
+streaming every image through the same `write_flash_noraw` path; preloader and
+userdata remain excluded unless `--flash-preloader` / `--wipe-userdata` are
+specified.
 
 After the writes, the script exits without rebooting; power-cycle the device
 and Android boots normally.

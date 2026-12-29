@@ -37,6 +37,15 @@ RESTORE_FILES_B = [
     ("dtbo_b", "dtbo.img"),
 ]
 
+# Image set used by the stock Xiaomi flash scripts (without preloader/userdata).
+FULL_STOCK_FILES = {
+    "vbmeta.img", "vbmeta_system.img", "vbmeta_vendor.img",
+    "spmfw.img", "pi_img.img", "dpm.img", "scp.img", "sspm.img",
+    "mcupm.img", "gz.img", "lk.img", "dtbo.img", "tee.img", "logo.bin",
+    "boot.img", "vendor_boot.img", "super.img", "cust.img", "rescue.img",
+}
+REGION_TO_PARTTYPE = {"UFS_LU0": "lu0", "UFS_LU1": "lu1", "UFS_LU2": "lu2"}
+
 
 def parse_ufs_scatter(scatter_path: Path):
     root = ET.parse(str(scatter_path)).getroot()
@@ -320,18 +329,88 @@ def build_restore_plan(fw_dir: Path, include_b: bool = False):
             raise RuntimeError(f"missing image {img}")
         out.append({
             "part": part,
+            "scatter_name": part,
             "file": fname,
             "path": img,
             "addr": e["addr"],
             "size": e["size"],
             "region": e["region"],
+            "parttype": "lu2",
             "bytes": img.stat().st_size,
             "sha256": sha256_file(img),
         })
     return out
 
 
-def do_restore(dl, da, fw_dir: Path, log, include_b: bool = False) -> bool:
+def build_full_stock_plan(fw_dir: Path, slots: str = "both",
+                          wipe_userdata: bool = False,
+                          flash_preloader: bool = False):
+    """All stock images written by the Xiaomi flash scripts (via DA2 writeflash)."""
+    scatter = fw_dir / "images" / "MT6789_Android_scatter.xml"
+    entries = parse_ufs_scatter(scatter)
+    by_name = {e["name"]: e for e in entries}
+    whitelist = set(FULL_STOCK_FILES)
+    if wipe_userdata:
+        whitelist.add("userdata.img")
+    if flash_preloader:
+        whitelist.add("preloader_yunluo.bin")
+    images_dir = fw_dir / "images"
+    ops = []
+    seen = set()
+
+    def add_entry(entry, image_name, logical_name):
+        if entry is None or image_name == "NONE":
+            return
+        img = images_dir / image_name
+        if not img.is_file():
+            raise RuntimeError(f"missing image: {img}")
+        key = (entry["name"], entry["addr"], entry["region"])
+        if key in seen:
+            return
+        seen.add(key)
+        ops.append({
+            "part": logical_name or entry["name"],
+            "scatter_name": entry["name"],
+            "file": image_name,
+            "path": img,
+            "addr": entry["addr"],
+            "size": entry["size"],
+            "region": entry["region"],
+            "parttype": REGION_TO_PARTTYPE.get(entry["region"], "user"),
+            "bytes": img.stat().st_size,
+        })
+
+    if flash_preloader:
+        add_entry(by_name.get("preloader"), "preloader_yunluo.bin", "preloader")
+        add_entry(by_name.get("preloader_backup"), "preloader_yunluo.bin", "preloader_backup")
+
+    for entry in entries:
+        name = entry["name"]
+        if name in ("preloader", "preloader_backup"):
+            continue
+        if entry["file"] in whitelist and entry["file"] != "preloader_yunluo.bin":
+            if not name.endswith(("_a", "_b")):
+                add_entry(entry, entry["file"], name)
+
+    for entry in entries:
+        name = entry["name"]
+        if not name.endswith("_a"):
+            continue
+        if entry["file"] not in whitelist:
+            continue
+        base = name[:-2]
+        slot_a = entry
+        slot_b = by_name.get(base + "_b")
+        if slots in ("a", "both"):
+            add_entry(slot_a, entry["file"], base + "_a")
+        if slots in ("b", "both") and slot_b is not None:
+            add_entry(slot_b, entry["file"], base + "_b")
+    return ops
+
+
+def do_restore(dl, da, fw_dir: Path, log, include_b: bool = False,
+               full_stock: bool = False, wipe_userdata: bool = False,
+               flash_preloader: bool = False) -> bool:
     log("[*] DA2 init / storage")
     try:
         r = da.send_command(da.cmd.cmd_notify_init_hw())
@@ -383,12 +462,21 @@ def do_restore(dl, da, fw_dir: Path, log, include_b: bool = False) -> bool:
         return False
     log("[+] transport aligned after raw=False writeflash")
 
-    plan = build_restore_plan(fw_dir, include_b=include_b)
-    log(f"[*] Flashing stock boot images ({len(plan)} partitions)")
+    if full_stock:
+        plan = build_full_stock_plan(fw_dir, slots="both",
+                                     wipe_userdata=wipe_userdata,
+                                     flash_preloader=flash_preloader)
+        log(f"[*] FULL STOCK mode: {len(plan)} images "
+            f"(preloader={'yes' if flash_preloader else 'no'}, "
+            f"userdata={'yes' if wipe_userdata else 'no'})")
+    else:
+        plan = build_restore_plan(fw_dir, include_b=include_b)
+        log(f"[*] Flashing stock boot images ({len(plan)} partitions)")
     for op in plan:
-        log(f"    [{op['part']}] {op['file']} addr={op['addr']:#x} "
-            f"part_bytes={op['bytes']:#x} sha256={op['sha256']}")
-        ok = write_flash_noraw(da, op["addr"], op["size"], "lu2",
+        parttype = op.get("parttype", "lu2")
+        log(f"    [{op['part']}] {op['file']} addr={op['addr']:#x} part={parttype} "
+            f"part_bytes={op['bytes']:#x}")
+        ok = write_flash_noraw(da, op["addr"], op["size"], parttype,
                                path=op["path"], log=log, display=True)
         if not ok:
             log(f"[!] flash {op['part']} failed; STOP")

@@ -63,6 +63,13 @@ def build_arg_parser():
     ap.add_argument("--force-brom", action="store_true", help="ignore eFuse precondition mismatch")
     ap.add_argument("--also-slot-b", action="store_true",
                     help="also flash stock boot_b/vendor_boot_b/dtbo_b (default: slot A only)")
+    ap.add_argument("--full-stock", action="store_true",
+                    help="flash the complete stock image set (both slots, super, cust, rescue, "
+                         "vbmeta*, lk, etc.) via DA2 instead of the minimal boot_a/vendor_boot_a/dtbo_a set")
+    ap.add_argument("--flash-preloader", action="store_true",
+                    help="with --full-stock: also flash preloader/preloader_backup (UFS-LUA0/LUA1)")
+    ap.add_argument("--wipe-userdata", action="store_true",
+                    help="with --full-stock: also flash userdata.img (note: metadata erase is not performed)")
     ap.add_argument("--no-frames", action="store_true",
                     help="disable da2 frame-level TX/RX logging")
     ap.add_argument("--log", default=None, help="log file path (default: logs/restore_<timestamp>.log)")
@@ -94,19 +101,32 @@ def validate_and_plan(args, fw_dir: Path, da_path: Path, auth_path: Path, log):
     if not auth_path.is_file():
         raise RuntimeError(f"auth_sv5.auth not found: {auth_path}")
     log(f"[*] auth_sv5={auth_path} sha256={common.sha256_file(auth_path)}")
-    plan = da2.build_restore_plan(fw_dir, include_b=args.also_slot_b)
-    log(f"[*] restore plan: misc zeros UFS-LUA2 {da2.MISC_LU_OFFSET:#x}/{da2.MISC_CLEAR_LEN:#x} "
-        f"+ {len(plan)} stock partitions")
+    if args.full_stock:
+        plan = da2.build_full_stock_plan(fw_dir, slots="both",
+                                         wipe_userdata=args.wipe_userdata,
+                                         flash_preloader=args.flash_preloader)
+        log(f"[*] FULL STOCK plan: {len(plan)} images "
+            f"(preloader={'yes' if args.flash_preloader else 'no'}, "
+            f"userdata={'yes' if args.wipe_userdata else 'no'})")
+    else:
+        plan = da2.build_restore_plan(fw_dir, include_b=args.also_slot_b)
+        log(f"[*] restore plan: misc zeros UFS-LUA2 {da2.MISC_LU_OFFSET:#x}/{da2.MISC_CLEAR_LEN:#x} "
+            f"+ {len(plan)} stock partitions")
+    total_bytes = sum(op["bytes"] for op in plan)
+    log(f"[*] image total: {total_bytes / (1024 ** 3):.2f} GiB")
     for op in plan:
-        log(f"    {op['part']:16s} <- {op['file']:16s} addr={op['addr']:#010x} "
-            f"size={op['size']:#x} bytes={op['bytes']:#x} sha256={op['sha256']}")
+        sha = f" sha256={op['sha256']}" if "sha256" in op else ""
+        log(f"    {op['part']:16s} <- {op['file']:20s} addr={op['addr']:#010x} "
+            f"part={op.get('parttype', 'lu2')} size={op['size']:#x} "
+            f"bytes={op['bytes']:#x}{sha}")
     return assets, plan
 
 
 def run_post_da1(args, fw_dir: Path, da_path: Path, auth_path: Path, assets, plan, log):
     log("[*] === DA1/DA2 restore phase ===")
     log(f"[*] DA_BR={da_path} sha256={assets['da_file_sha256']}")
-    log(f"[*] restore plan: misc zeros + {len(plan)} partitions")
+    log(f"[*] mode={'FULL STOCK' if args.full_stock else 'minimal boot restore'}: "
+        f"{len(plan)} images")
     log(f"[*] auth={auth_path}")
     mtk, dl, da = da2.attach_running_da1(da_path, log)
     log("[+] attached to DA1")
@@ -115,7 +135,11 @@ def run_post_da1(args, fw_dir: Path, da_path: Path, auth_path: Path, assets, pla
     log("[+] patched DA2 booted")
     fl = da2.FrameLogger(da, log, enabled=not args.no_frames)
     try:
-        ok = da2.do_restore(dl, da, fw_dir, log, include_b=args.also_slot_b)
+        ok = da2.do_restore(dl, da, fw_dir, log,
+                            include_b=args.also_slot_b,
+                            full_stock=args.full_stock,
+                            wipe_userdata=args.wipe_userdata,
+                            flash_preloader=args.flash_preloader)
     finally:
         fl.enabled = False
     if ok:
@@ -168,7 +192,8 @@ def main(argv=None) -> int:
                 "100-byte stub copies patched DA2 digest 0x40000080->0x260f90; BOOT-TO patched DA2.")
             log("  4. DA2: NOTIFY-INIT-HW, GET-HW-INFO, partition table; WRITE-FLASH misc zeros "
                 f"(UFS-LUA2 {da2.MISC_LU_OFFSET:#x}/{da2.MISC_CLEAR_LEN:#x}); SET-HOST-INFO sync.")
-            log("  5. Flash stock boot images (raw=False streaming writeflash):")
+            log("  5. Flash stock images (raw=False streaming writeflash): "
+                f"{'FULL STOCK' if args.full_stock else 'minimal boot restore'}, {len(plan)} files")
             for op in plan:
                 log(f"       {op['part']} <- {op['file']} @ {op['addr']:#x}")
             log("  6. Exit; manually power-cycle and boot Android normally.")
@@ -211,6 +236,12 @@ def main(argv=None) -> int:
         ]
         if args.also_slot_b:
             child_args.append("--also-slot-b")
+        if args.full_stock:
+            child_args.append("--full-stock")
+        if args.flash_preloader:
+            child_args.append("--flash-preloader")
+        if args.wipe_userdata:
+            child_args.append("--wipe-userdata")
         if args.no_frames:
             child_args.append("--no-frames")
         os.execv(sys.executable, child_args)
