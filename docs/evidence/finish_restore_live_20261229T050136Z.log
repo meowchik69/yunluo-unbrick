@@ -1,0 +1,886 @@
+[05:01:36Z] mode=EXECUTE log=<original-log-dir>/finish_restore_live_20261229T050136Z.log
+[05:01:37Z] DA_BR sha256=98e5851bce5271c1fab4be5ab40bc04e98d00dd2aa311eb78ef2d4a70e159a89
+[05:01:37Z] restore plan: misc 0x8000/0x1000 zeros + 3 partitions
+[05:01:37Z]   boot_a           <- boot.img         addr=0x23100000 size=0x4000000 bytes=0x4000000 sha256=dd8fcf4f2e664d02…
+[05:01:37Z]   vendor_boot_a    <- vendor_boot.img  addr=0x27100000 size=0x4000000 bytes=0x4000000 sha256=c75216615680b055…
+[05:01:37Z]   dtbo_a           <- dtbo.img         addr=0x2c900000 size=0x2000000 bytes=0xcbb0 sha256=d05e2f4e1b5c789a…
+[05:01:37Z] stub len=100 blob=160 dram_payload=76
+[05:01:37Z] [*] waiting for the DA1 USB device (no BROM handshake) ...
+[05:01:37Z] [*] DA1 first message: cmd='CMD:START' result='START'
+[05:01:42Z] [+] attached to DA1
+[05:01:42Z] [*] DA1 HeapBait -> patched DA2
+[05:01:42Z] [*] DA1 exploit step 1/3: stage the 160-byte stub+digest via a FAILING BOOT-TO
+[05:01:42Z]     staging download completed; DA1 returned hash mismatch as expected
+[05:01:42Z] [*] DA1 exploit step 2/3: fire DRAM-REPAIR heap overflow (declared L=0x3c, stream 0x4c)
+[05:01:42Z]     CMD:END received; acking and waiting for post-stub CMD:START
+[05:01:42Z]     stub ran and returned; DA1 is alive and ready
+[05:01:42Z] [*] DA1 exploit step 3/3: boot patched DA2 via real BOOT-TO (hash gate now passes)
+[05:01:42Z] [+] Patched DA2 booted successfully
+[05:01:42Z] [+] patched DA2 booted
+[05:01:42Z] [*] DA2 init / storage
+[05:01:42Z]     TX-HDR dt=1 len=0x6b
+[05:01:42Z]     TX-BODY len=0x6b 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c64613e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a4e4f544946592d494e49542d48573c2f636f6d6d616e643e3c2f64613e00
+[05:01:42Z]     RX-HDR dt=1 len=0x3
+[05:01:42Z]     RX-BODY len=0x3 4f4b00
+[05:01:42Z]     RX-HDR dt=1 len=0x95
+[05:01:42Z]     RX-BODY len=0x95 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a50524f47524553532d5245504f52543c2f636f6d6d616e643e3c6172673e3c6d6573736167653e696e69742d68773c2f6d6573736167653e3c2f6172673e3c2f686f73743e00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x7
+[05:01:42Z]     RX-BODY len=0x7 4f4b21454f5400
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x95
+[05:01:42Z]     RX-BODY len=0x95 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a454e443c2f636f6d6d616e643e3c6172673e3c726573756c743e4f4b3c2f726573756c743e3c6d6573736167653e3c2f6d6573736167653e3c2f6172673e3c2f686f73743e00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x66
+[05:01:42Z]     RX-BODY len=0x66 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a53544152543c2f636f6d6d616e643e3c2f686f73743e00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     DA2 NOTIFY-INIT-HW: True
+[05:01:42Z]     TX-HDR dt=1 len=0xc1
+[05:01:42Z]     TX-BODY len=0xc1 '<?xml version="1.0" encoding="utf-8"?><da><version>1.0</version><command>CMD:GET-SYS-PROPERTY</command><arg><key>DA.SLA</key><target_file>MEM://0x7fe83c138700:0x200000</target_file'... (+13B)
+[05:01:42Z]     RX-HDR dt=1 len=0x3
+[05:01:42Z]     RX-BODY len=0x3 4f4b00
+[05:01:42Z]     RX-HDR dt=1 len=0x105
+[05:01:42Z]     RX-BODY len=0x105 '<?xml version="1.0" encoding="utf-8"?><host><version>1.0</version><command>CMD:UPLOAD-FILE</command><arg><checksum>CHK_NO</checksum><info>sys-prop</info><target_file>MEM://0x7fe83c'... (+81B)
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x8
+[05:01:42Z]     RX-BODY len=0x8 4f4b403078366200
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x3
+[05:01:42Z]     RX-BODY len=0x3 4f4b00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x6b
+[05:01:42Z]     RX-BODY len=0x6b '<?xml version="1.0" encoding="utf-8"?><sys_prop version="1.0"><item key="DA.SLA">DISABLED</item></sys_prop>'
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x95
+[05:01:42Z]     RX-BODY len=0x95 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a454e443c2f636f6d6d616e643e3c6172673e3c726573756c743e4f4b3c2f726573756c743e3c6d6573736167653e3c2f6d6573736167653e3c2f6172673e3c2f686f73743e00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x66
+[05:01:42Z]     RX-BODY len=0x66 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a53544152543c2f636f6d6d616e643e3c2f686f73743e00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     DA.SLA: '<?xml version="1.0" encoding="utf-8"?><sys_prop version="1.0"><item key="DA.SLA">DISABLED</item></sys_prop>'
+[05:01:42Z]     TX-HDR dt=1 len=0xab
+[05:01:42Z]     TX-BODY len=0xab 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c64613e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a4745542d48572d494e464f3c2f636f6d6d616e643e3c6172673e3c7461726765745f66696c653e4d454d3a2f2f30783766653833633133383730303a30783230303030303c2f7461726765745f66696c653e3c2f6172673e3c2f64613e00
+[05:01:42Z]     RX-HDR dt=1 len=0x3
+[05:01:42Z]     RX-BODY len=0x3 4f4b00
+[05:01:42Z]     RX-HDR dt=1 len=0x104
+[05:01:42Z]     RX-BODY len=0x104 '<?xml version="1.0" encoding="utf-8"?><host><version>1.0</version><command>CMD:UPLOAD-FILE</command><arg><checksum>CHK_NO</checksum><info>HW-INFO</info><target_file>MEM://0x7fe83c1'... (+80B)
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x9
+[05:01:42Z]     RX-BODY len=0x9 4f4b40307832356400
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x3
+[05:01:42Z]     RX-BODY len=0x3 4f4b00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x25d
+[05:01:42Z]     RX-BODY len=0x25d '<?xml version="1.0" encoding="utf-8"?><da_hw_info><version>1.2</version><ram_size>0x100000000</ram_size><battery_voltage>3831</battery_voltage><random_id>0650a25650dadaf48a731caf67'... (+425B)
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x95
+[05:01:42Z]     RX-BODY len=0x95 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a454e443c2f636f6d6d616e643e3c6172673e3c726573756c743e4f4b3c2f726573756c743e3c6d6573736167653e3c2f6d6573736167653e3c2f6172673e3c2f686f73743e00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x66
+[05:01:42Z]     RX-BODY len=0x66 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a53544152543c2f636f6d6d616e643e3c2f686f73743e00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     storage flashtype=ufs pagesize=0x1000
+[05:01:42Z]     TX-HDR dt=1 len=0xb4
+[05:01:42Z]     TX-BODY len=0xb4 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c64613e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a524541442d504152544954494f4e2d5441424c453c2f636f6d6d616e643e3c6172673e3c7461726765745f66696c653e4d454d3a2f2f30783766653833633533383732303a30783230303030303c2f7461726765745f66696c653e3c2f6172673e3c2f64613e00
+[05:01:42Z]     RX-HDR dt=1 len=0x3
+[05:01:42Z]     RX-BODY len=0x3 4f4b00
+[05:01:42Z]     RX-HDR dt=1 len=0x10c
+[05:01:42Z]     RX-BODY len=0x10c '<?xml version="1.0" encoding="utf-8"?><host><version>1.0</version><command>CMD:UPLOAD-FILE</command><arg><checksum>CHK_NO</checksum><info>partition-table</info><target_file>MEM://0'... (+88B)
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0xa
+[05:01:42Z]     RX-BODY len=0xa 4f4b4030783135356100
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x3
+[05:01:42Z]     RX-BODY len=0x3 4f4b00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x155a
+[05:01:42Z]     RX-BODY len=0x155a '<?xml version="1.0" encoding="utf-8"?><partition_table version="1.0"><pt><name>misc</name><start>0x8000</start><size>0x400000</size></pt><pt><name>para</name><start>0x408000</start'... (+5286B)
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x95
+[05:01:42Z]     RX-BODY len=0x95 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a454e443c2f636f6d6d616e643e3c6172673e3c726573756c743e4f4b3c2f726573756c743e3c6d6573736167653e3c2f6d6573736167653e3c2f6172673e3c2f686f73743e00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x66
+[05:01:42Z]     RX-BODY len=0x66 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a53544152543c2f636f6d6d616e643e3c2f686f73743e00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     partition table entries: 71
+[05:01:42Z]       misc: start=0x8 size_pages=0x400
+[05:01:42Z]       vbmeta_a: start=0xe588 size_pages=0x800
+[05:01:42Z]       boot_a: start=0x23100 size_pages=0x4000
+[05:01:42Z]       vendor_boot_a: start=0x27100 size_pages=0x4000
+[05:01:42Z]       dtbo_a: start=0x2c900 size_pages=0x2000
+[05:01:42Z] [*] Clearing misc head (UFS-LUA2 0x8000, 0x1000 zeros, raw=False writeflash)
+[05:01:42Z]     write: part=UFS-LUA2 addr=0x8000 length=0x1000 (storage_len=0x1000)
+[05:01:42Z]     TX-HDR dt=1 len=0xda
+[05:01:42Z]     TX-BODY len=0xda '<?xml version="1.0" encoding="utf-8"?><da><version>1.0</version><command>CMD:WRITE-FLASH</command><arg><partition>UFS-LUA2</partition><offset>0x8000</offset><source_file>MEM://0x80'... (+38B)
+[05:01:42Z]     RX-HDR dt=1 len=0x3
+[05:01:42Z]     RX-BODY len=0x3 4f4b00
+[05:01:42Z]     RX-HDR dt=1 len=0xbf
+[05:01:42Z]     RX-BODY len=0xbf '<?xml version="1.0" encoding="utf-8"?><host><version>1.0</version><command>CMD:FILE-SYS-OPERATION</command><arg><key>FILE-SIZE</key><file_path>MEM://0x8000000:0x1000</file_path></a'... (+11B)
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     write: first resp cmd='CMD:FILE-SYS-OPERATION' type=FileSysOp
+[05:01:42Z]     TX-HDR dt=1 len=0xb
+[05:01:42Z]     TX-BODY len=0xb 4f4b403078313030300000
+[05:01:42Z]     RX-HDR dt=1 len=0x96
+[05:01:42Z]     RX-BODY len=0x96 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a50524f47524553532d5245504f52543c2f636f6d6d616e643e3c6172673e3c6d6573736167653e5546532d4c5541323c2f6d6573736167653e3c2f6172673e3c2f686f73743e00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x11
+[05:01:42Z]     RX-BODY len=0x11 4f4b2150524f4752455353403130304000
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x7
+[05:01:42Z]     RX-BODY len=0x7 4f4b21454f5400
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x101
+[05:01:42Z]     RX-BODY len=0x101 '<?xml version="1.0" encoding="utf-8"?><host><version>1.0</version><command>CMD:DOWNLOAD-FILE</command><arg><checksum>CHK_NO</checksum><info>UFS-LUA2</info><source_file>MEM://0x8000'... (+77B)
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     write: second resp cmd='CMD:DOWNLOAD-FILE' type=DwnFile
+[05:01:42Z]     upload: length=0x1000 packet_length=0x200000 src=MEM://0x8000000:0x1000
+[05:01:42Z]     TX-HDR dt=1 len=0xb
+[05:01:42Z]     TX-BODY len=0xb 4f4b403078313030300000
+[05:01:42Z]     RX-HDR dt=1 len=0x3
+[05:01:42Z]     RX-BODY len=0x3 4f4b00
+[05:01:42Z]     TX-HDR dt=1 len=0x8
+[05:01:42Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:42Z]     RX-HDR dt=1 len=0x3
+[05:01:42Z]     RX-BODY len=0x3 4f4b00
+[05:01:42Z]     TX-HDR dt=1 len=0x1000
+[05:01:42Z]     TX-BODY len=0x1000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+3916B)
+[05:01:42Z]     RX-HDR dt=1 len=0x7
+[05:01:42Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:42Z]     RX-HDR dt=1 len=0x95
+[05:01:42Z]     RX-BODY len=0x95 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a454e443c2f636f6d6d616e643e3c6172673e3c726573756c743e4f4b3c2f726573756c743e3c6d6573736167653e3c2f6d6573736167653e3c2f6172673e3c2f686f73743e00
+[05:01:42Z]     upload: post-data frame cmd='CMD:END' result='OK'
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x66
+[05:01:42Z]     RX-BODY len=0x66 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a53544152543c2f636f6d6d616e643e3c2f686f73743e00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     write: upload_stream_noraw -> True
+[05:01:42Z] [+] misc head writeflash returned success
+[05:01:42Z] [*] Transport alignment check: CMD:SET-HOST-INFO
+[05:01:42Z]     TX-HDR dt=1 len=0x91
+[05:01:42Z]     TX-BODY len=0x91 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c64613e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a5345542d484f53542d494e464f3c2f636f6d6d616e643e3c6172673e3c696e666f3e3230323631323239543039303134323c2f696e666f3e3c2f6172673e3c2f64613e00
+[05:01:42Z]     RX-HDR dt=1 len=0x3
+[05:01:42Z]     RX-BODY len=0x3 4f4b00
+[05:01:42Z]     RX-HDR dt=1 len=0x95
+[05:01:42Z]     RX-BODY len=0x95 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a454e443c2f636f6d6d616e643e3c6172673e3c726573756c743e4f4b3c2f726573756c743e3c6d6573736167653e3c2f6d6573736167653e3c2f6172673e3c2f686f73743e00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     RX-HDR dt=1 len=0x66
+[05:01:42Z]     RX-BODY len=0x66 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a53544152543c2f636f6d6d616e643e3c2f686f73743e00
+[05:01:42Z]     TX-HDR dt=1 len=0x4
+[05:01:42Z]     TX-BODY len=0x4 4f4b0000
+[05:01:42Z]     SET-HOST-INFO -> True
+[05:01:42Z] [+] transport aligned after raw=False writeflash
+[05:01:43Z] [*] Flashing stock slot-A boot images (3 partitions)
+[05:01:43Z]     [boot_a] boot.img addr=0x23100000 part_bytes=0x4000000 sha256=dd8fcf4f2e664d022e22c5d745bcb25d59dd2a9f19b855402c5a4215b07b96ce
+[05:01:43Z]     write: part=UFS-LUA2 addr=0x23100000 length=0x4000000 (storage_len=0x4000000)
+[05:01:43Z]     TX-HDR dt=1 len=0xe1
+[05:01:43Z]     TX-BODY len=0xe1 '<?xml version="1.0" encoding="utf-8"?><da><version>1.0</version><command>CMD:WRITE-FLASH</command><arg><partition>UFS-LUA2</partition><offset>0x23100000</offset><source_file>MEM://'... (+45B)
+[05:01:43Z]     RX-HDR dt=1 len=0x3
+[05:01:43Z]     RX-BODY len=0x3 4f4b00
+[05:01:43Z]     RX-HDR dt=1 len=0xc2
+[05:01:43Z]     RX-BODY len=0xc2 '<?xml version="1.0" encoding="utf-8"?><host><version>1.0</version><command>CMD:FILE-SYS-OPERATION</command><arg><key>FILE-SIZE</key><file_path>MEM://0x8000000:0x4000000</file_path>'... (+14B)
+[05:01:43Z]     TX-HDR dt=1 len=0x4
+[05:01:43Z]     TX-BODY len=0x4 4f4b0000
+[05:01:43Z]     write: first resp cmd='CMD:FILE-SYS-OPERATION' type=FileSysOp
+[05:01:43Z]     TX-HDR dt=1 len=0xe
+[05:01:43Z]     TX-BODY len=0xe 4f4b403078343030303030300000
+[05:01:43Z]     RX-HDR dt=1 len=0x96
+[05:01:43Z]     RX-BODY len=0x96 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a50524f47524553532d5245504f52543c2f636f6d6d616e643e3c6172673e3c6d6573736167653e5546532d4c5541323c2f6d6573736167653e3c2f6172673e3c2f686f73743e00
+[05:01:43Z]     TX-HDR dt=1 len=0x4
+[05:01:43Z]     TX-BODY len=0x4 4f4b0000
+[05:01:43Z]     RX-HDR dt=1 len=0x11
+[05:01:43Z]     RX-BODY len=0x11 4f4b2150524f4752455353403130304000
+[05:01:43Z]     TX-HDR dt=1 len=0x4
+[05:01:43Z]     TX-BODY len=0x4 4f4b0000
+[05:01:43Z]     RX-HDR dt=1 len=0x7
+[05:01:43Z]     RX-BODY len=0x7 4f4b21454f5400
+[05:01:43Z]     TX-HDR dt=1 len=0x4
+[05:01:43Z]     TX-BODY len=0x4 4f4b0000
+[05:01:43Z]     RX-HDR dt=1 len=0x104
+[05:01:43Z]     RX-BODY len=0x104 '<?xml version="1.0" encoding="utf-8"?><host><version>1.0</version><command>CMD:DOWNLOAD-FILE</command><arg><checksum>CHK_NO</checksum><info>UFS-LUA2</info><source_file>MEM://0x8000'... (+80B)
+[05:01:43Z]     TX-HDR dt=1 len=0x4
+[05:01:43Z]     TX-BODY len=0x4 4f4b0000
+[05:01:43Z]     write: second resp cmd='CMD:DOWNLOAD-FILE' type=DwnFile
+[05:01:43Z]     upload: length=0x4000000 packet_length=0x200000 src=MEM://0x8000000:0x4000000
+[05:01:43Z]     TX-HDR dt=1 len=0xe
+[05:01:43Z]     TX-BODY len=0xe 4f4b403078343030303030300000
+[05:01:43Z]     RX-HDR dt=1 len=0x3
+[05:01:43Z]     RX-BODY len=0x3 4f4b00
+[05:01:43Z]     TX-HDR dt=1 len=0x8
+[05:01:43Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:43Z]     RX-HDR dt=1 len=0x3
+[05:01:43Z]     RX-BODY len=0x3 4f4b00
+[05:01:43Z]     TX-HDR dt=1 len=0x200000
+[05:01:43Z]     TX-BODY len=0x200000 'ANDROID!\x1d:+\x01�\x0e\x15\x00�\x01\x00\x180\x06\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:43Z]     RX-HDR dt=1 len=0x7
+[05:01:43Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:43Z]     upload: 0x200000/0x4000000 (3%)
+[05:01:43Z]     TX-HDR dt=1 len=0x8
+[05:01:43Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:43Z]     RX-HDR dt=1 len=0x3
+[05:01:43Z]     RX-BODY len=0x3 4f4b00
+[05:01:43Z]     TX-HDR dt=1 len=0x200000
+[05:01:43Z]     TX-BODY len=0x200000 "��\x07��?�C��\x0ch�x�'2����;�Y���\x0e�cA\x1af`-j���=�\x12X�_�G�F\x17�ǓU�\x04��<���c\x1d�ؑ�܋~�k��\x17�G�9_�s\x1a��O��\x19[����D��\x19ѿW��?�q��\x114��_�XP�];.\x1bd�9С�X���8D��Zq�\x1a�C�8C��\x14S��E5v���\x06�\x15�b�F�^�,w\x1af�\u05fe\x1c"... (+2096972B)
+[05:01:43Z]     RX-HDR dt=1 len=0x7
+[05:01:43Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:43Z]     TX-HDR dt=1 len=0x8
+[05:01:43Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:43Z]     RX-HDR dt=1 len=0x3
+[05:01:43Z]     RX-BODY len=0x3 4f4b00
+[05:01:43Z]     TX-HDR dt=1 len=0x200000
+[05:01:43Z]     TX-BODY len=0x200000 "�c\x11\x0f3�Kw\x15s:wq;���Qޫ�\x1ft\x17\x19SjO�(\x01������*�G��P\x14�#�b��b���_�`k\x7f�>���\x1b��S�����'X�Wa�~OW}34\x7f\x12�\x03��Y�sJg�߁W8U�0�j\x17Vdd�\x1a���\x1d\x10\x06_\x0c�+�y'�>\x1aMvI\x02_�I!|a�\x1d�\x10���ho�}?��D>\x1a\x14w�\x08�1�aӏѩگ�\x1d�%��>\x14"... (+2096972B)
+[05:01:43Z]     RX-HDR dt=1 len=0x7
+[05:01:43Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:43Z]     TX-HDR dt=1 len=0x8
+[05:01:43Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:43Z]     RX-HDR dt=1 len=0x3
+[05:01:43Z]     RX-BODY len=0x3 4f4b00
+[05:01:43Z]     TX-HDR dt=1 len=0x200000
+[05:01:43Z]     TX-BODY len=0x200000 '*��y?|�\x16-k�\x1f���moC9r��\x01�\x18/�;��c}ųr���7,5���\t�-P�\x14XS�Lc-�\r�\x1b5ӡ����dυѵ���~\x05�5i\x11����48�]9b�\t��0/1������3���n�g\x0e#ٴ��.�\x18+Tx��\n��\n�\x04\x15�����Ƨ�v\x04�P�o\x08�6�2��\x00��v�JzI*��l��N�B��\x0f��'... (+2096972B)
+[05:01:43Z]     RX-HDR dt=1 len=0x7
+[05:01:43Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:43Z]     upload: 0x800000/0x4000000 (12%)
+[05:01:43Z]     TX-HDR dt=1 len=0x8
+[05:01:43Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:43Z]     RX-HDR dt=1 len=0x3
+[05:01:43Z]     RX-BODY len=0x3 4f4b00
+[05:01:43Z]     TX-HDR dt=1 len=0x200000
+[05:01:43Z]     TX-BODY len=0x200000 '���\x01�X[�t`�9�/Z\x7f~Q\x1c{Ю��\x0b\x01�+Jgx��@����1lba��j�\u05f7�r\x04ˤ��\x1a̗\u07bd\x1f�m\x00��\x0f\x03�r��B��\x14���CYq8�q\x19�y��"�\x11��M�\x04�GUV/\x12��*��o��U��I����\x07_aO��|\x13O�)Y�\tϟ4��7c\x0e/\x03Ow\x1e\\��{�\x0fx��)�skڎ�u\x07\x17��!�����\x0e}���'... (+2096972B)
+[05:01:43Z]     RX-HDR dt=1 len=0x7
+[05:01:43Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:43Z]     TX-HDR dt=1 len=0x8
+[05:01:43Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:43Z]     RX-HDR dt=1 len=0x3
+[05:01:43Z]     RX-BODY len=0x3 4f4b00
+[05:01:43Z]     TX-HDR dt=1 len=0x200000
+[05:01:43Z]     TX-BODY len=0x200000 "8\x0f��\x0fTG\x14ǽ\x08����\n��H{/�~\x08�Q�H��\x03${#�\x12\x17\x02��B�\x04\x1f\x19��\x06u]�K\x1c�~75_2f_�\x19\x074#�+-2�z9�=��Mk��C���#����R��5z<:<��\x01y��߃��\x1d/�Wx'��{�ãx��^�Q�,\x13�;\x1d�RX���熿\x11�&\x06ҟ$�\x1f\x15�{F����\x19��7��f���[+nh\u0378�"... (+2096972B)
+[05:01:43Z]     RX-HDR dt=1 len=0x7
+[05:01:43Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:43Z]     TX-HDR dt=1 len=0x8
+[05:01:43Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:43Z]     RX-HDR dt=1 len=0x3
+[05:01:43Z]     RX-BODY len=0x3 4f4b00
+[05:01:43Z]     TX-HDR dt=1 len=0x200000
+[05:01:43Z]     TX-BODY len=0x200000 "u�\u05fag\x00�\x0e''�+��E�\\赮�&!:��'�L'��\rU��.2Zu�?�^\x1c�\x11xRT��~$S�f{�\r�\x14eŲ��p\x0e\x00XHr\x0e\t�O��콃����f\x1b��h��\x18]W��?�\x14����8|K�.H�\n������\x13���͢l��`y/cBy/U\x07Q��Ͽ@:i\x10��\x1f��u�\x0c���(w��$@�Ûz��%�\x0e*Ŋ�I�"... (+2096972B)
+[05:01:43Z]     RX-HDR dt=1 len=0x7
+[05:01:43Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:43Z]     upload: 0xe00000/0x4000000 (21%)
+[05:01:43Z]     TX-HDR dt=1 len=0x8
+[05:01:43Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:43Z]     RX-HDR dt=1 len=0x3
+[05:01:43Z]     RX-BODY len=0x3 4f4b00
+[05:01:43Z]     TX-HDR dt=1 len=0x200000
+[05:01:43Z]     TX-BODY len=0x200000 '\x07+����G��E#0�\x05{�3\x08\x03�\x1df�M�L�O�m�^\x18Cq�k�\x04�\x02�\x1f�p�9���`O�D)�)s���@1�Z�ɠ�@h\x17��g��#\x1e��b*��l��hPB�\x0e\x00��\x08�$]^���\x16Kh�m��]�0S����rqRB��,*�o�<�c�a��%#�/�V\x0e\x04��\r�2%\x07r��u\ued64�\x12�й\x0c\x15�d6\x15\x10��[d�'... (+2096972B)
+[05:01:43Z]     RX-HDR dt=1 len=0x7
+[05:01:43Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:43Z]     TX-HDR dt=1 len=0x8
+[05:01:43Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:43Z]     RX-HDR dt=1 len=0x3
+[05:01:43Z]     RX-BODY len=0x3 4f4b00
+[05:01:43Z]     TX-HDR dt=1 len=0x200000
+[05:01:43Z]     TX-BODY len=0x200000 "Ѷj۴T-MK�\x02Z���ei�Z�\x16�r�<-_+�\n��V�\x15k%Z�V��k\x15Z�V�Uw�un�\x0c����{\x1d�����=�GuFw�x]���q��Nx'�\x13�u{=�(�����;ѝ�NlgBgbg�7Љ�L����wfufw\x12:���Μ��μ��NrgAgagQgqgIg�7�Y�Y�I����:�;k:\x1b;�:�;"... (+2096972B)
+[05:01:43Z]     RX-HDR dt=1 len=0x7
+[05:01:43Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:43Z]     TX-HDR dt=1 len=0x8
+[05:01:43Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:43Z]     RX-HDR dt=1 len=0x3
+[05:01:43Z]     RX-BODY len=0x3 4f4b00
+[05:01:43Z]     TX-HDR dt=1 len=0x200000
+[05:01:43Z]     TX-BODY len=0x200000 "�5��Z^��e��\x14�/��O���\x17\x15B�4�Ϊ�_\x14}�j���:��D\x7fQ�\x06A���Amv@}Lf\x0f����'�=P�}��/����yB���\x19��Һ\x02�S����{��\x18�79��>o�\x06��\x7fJ!�b��6���X\x18~i��Q��������$�\x073�yP�\x1bZ��C�\x14�ek�<�'\x1e���s\x17׆�\x03z2c�h��\x7f4\x7f\x16�\x7f"... (+2096972B)
+[05:01:43Z]     RX-HDR dt=1 len=0x7
+[05:01:43Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:43Z]     upload: 0x1400000/0x4000000 (31%)
+[05:01:43Z]     TX-HDR dt=1 len=0x8
+[05:01:43Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:43Z]     RX-HDR dt=1 len=0x3
+[05:01:43Z]     RX-BODY len=0x3 4f4b00
+[05:01:43Z]     TX-HDR dt=1 len=0x200000
+[05:01:43Z]     TX-BODY len=0x200000 '�\x19DM�\x10�����\x0c��qf{�\x17mOn�9��\x17�}n�\'\x13��\x13��ok��\x13\x12\n�#~���\x14�\x1eS\x15!l�@_�<|�OY8nA�ŒQ�wM;�\x19V��\x08���\x03���\x08��K����$}\'!\x0b�<�h��-��(9p|R�_�&"�.7\x1fX�z<��H\x11H�>\n�$L�<J�=:���I�\x18�l%��;6Y\\�\x07����\x13��\x0b_�L{c'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     upload: 0x1a00000/0x4000000 (40%)
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     upload: 0x2000000/0x4000000 (50%)
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     upload: 0x2800000/0x4000000 (62%)
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     upload: 0x2e00000/0x4000000 (71%)
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     upload: 0x3400000/0x4000000 (81%)
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:44Z]     RX-HDR dt=1 len=0x7
+[05:01:44Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:44Z]     TX-HDR dt=1 len=0x8
+[05:01:44Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:44Z]     RX-HDR dt=1 len=0x3
+[05:01:44Z]     RX-BODY len=0x3 4f4b00
+[05:01:44Z]     TX-HDR dt=1 len=0x200000
+[05:01:44Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:45Z]     RX-HDR dt=1 len=0x7
+[05:01:45Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:45Z]     upload: 0x3a00000/0x4000000 (90%)
+[05:01:45Z]     TX-HDR dt=1 len=0x8
+[05:01:45Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:45Z]     RX-HDR dt=1 len=0x3
+[05:01:45Z]     RX-BODY len=0x3 4f4b00
+[05:01:45Z]     TX-HDR dt=1 len=0x200000
+[05:01:45Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:45Z]     RX-HDR dt=1 len=0x7
+[05:01:45Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:45Z]     TX-HDR dt=1 len=0x8
+[05:01:45Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:45Z]     RX-HDR dt=1 len=0x3
+[05:01:45Z]     RX-BODY len=0x3 4f4b00
+[05:01:45Z]     TX-HDR dt=1 len=0x200000
+[05:01:45Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:45Z]     RX-HDR dt=1 len=0x7
+[05:01:45Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:45Z]     TX-HDR dt=1 len=0x8
+[05:01:45Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:45Z]     RX-HDR dt=1 len=0x3
+[05:01:45Z]     RX-BODY len=0x3 4f4b00
+[05:01:45Z]     TX-HDR dt=1 len=0x200000
+[05:01:45Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:45Z]     RX-HDR dt=1 len=0x7
+[05:01:45Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:45Z]     upload: 0x4000000/0x4000000 (100%)
+[05:01:45Z]     RX-HDR dt=1 len=0x95
+[05:01:45Z]     RX-BODY len=0x95 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a454e443c2f636f6d6d616e643e3c6172673e3c726573756c743e4f4b3c2f726573756c743e3c6d6573736167653e3c2f6d6573736167653e3c2f6172673e3c2f686f73743e00
+[05:01:45Z]     upload: post-data frame cmd='CMD:END' result='OK'
+[05:01:45Z]     TX-HDR dt=1 len=0x4
+[05:01:45Z]     TX-BODY len=0x4 4f4b0000
+[05:01:45Z]     RX-HDR dt=1 len=0x66
+[05:01:45Z]     RX-BODY len=0x66 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a53544152543c2f636f6d6d616e643e3c2f686f73743e00
+[05:01:45Z]     TX-HDR dt=1 len=0x4
+[05:01:45Z]     TX-BODY len=0x4 4f4b0000
+[05:01:45Z]     write: upload_stream_noraw -> True
+[05:01:45Z] [+] flashed boot_a
+[05:01:45Z]     [vendor_boot_a] vendor_boot.img addr=0x27100000 part_bytes=0x4000000 sha256=c75216615680b055836c48395fa7de51fd232ce59e91e26aca59eab9927c6308
+[05:01:45Z]     write: part=UFS-LUA2 addr=0x27100000 length=0x4000000 (storage_len=0x4000000)
+[05:01:45Z]     TX-HDR dt=1 len=0xe1
+[05:01:45Z]     TX-BODY len=0xe1 '<?xml version="1.0" encoding="utf-8"?><da><version>1.0</version><command>CMD:WRITE-FLASH</command><arg><partition>UFS-LUA2</partition><offset>0x27100000</offset><source_file>MEM://'... (+45B)
+[05:01:45Z]     RX-HDR dt=1 len=0x3
+[05:01:45Z]     RX-BODY len=0x3 4f4b00
+[05:01:45Z]     RX-HDR dt=1 len=0xc2
+[05:01:45Z]     RX-BODY len=0xc2 '<?xml version="1.0" encoding="utf-8"?><host><version>1.0</version><command>CMD:FILE-SYS-OPERATION</command><arg><key>FILE-SIZE</key><file_path>MEM://0x8000000:0x4000000</file_path>'... (+14B)
+[05:01:45Z]     TX-HDR dt=1 len=0x4
+[05:01:45Z]     TX-BODY len=0x4 4f4b0000
+[05:01:45Z]     write: first resp cmd='CMD:FILE-SYS-OPERATION' type=FileSysOp
+[05:01:45Z]     TX-HDR dt=1 len=0xe
+[05:01:45Z]     TX-BODY len=0xe 4f4b403078343030303030300000
+[05:01:45Z]     RX-HDR dt=1 len=0x96
+[05:01:45Z]     RX-BODY len=0x96 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a50524f47524553532d5245504f52543c2f636f6d6d616e643e3c6172673e3c6d6573736167653e5546532d4c5541323c2f6d6573736167653e3c2f6172673e3c2f686f73743e00
+[05:01:45Z]     TX-HDR dt=1 len=0x4
+[05:01:45Z]     TX-BODY len=0x4 4f4b0000
+[05:01:45Z]     RX-HDR dt=1 len=0x11
+[05:01:45Z]     RX-BODY len=0x11 4f4b2150524f4752455353403130304000
+[05:01:45Z]     TX-HDR dt=1 len=0x4
+[05:01:45Z]     TX-BODY len=0x4 4f4b0000
+[05:01:45Z]     RX-HDR dt=1 len=0x7
+[05:01:45Z]     RX-BODY len=0x7 4f4b21454f5400
+[05:01:45Z]     TX-HDR dt=1 len=0x4
+[05:01:45Z]     TX-BODY len=0x4 4f4b0000
+[05:01:45Z]     RX-HDR dt=1 len=0x104
+[05:01:45Z]     RX-BODY len=0x104 '<?xml version="1.0" encoding="utf-8"?><host><version>1.0</version><command>CMD:DOWNLOAD-FILE</command><arg><checksum>CHK_NO</checksum><info>UFS-LUA2</info><source_file>MEM://0x8000'... (+80B)
+[05:01:45Z]     TX-HDR dt=1 len=0x4
+[05:01:45Z]     TX-BODY len=0x4 4f4b0000
+[05:01:45Z]     write: second resp cmd='CMD:DOWNLOAD-FILE' type=DwnFile
+[05:01:45Z]     upload: length=0x4000000 packet_length=0x200000 src=MEM://0x8000000:0x4000000
+[05:01:45Z]     TX-HDR dt=1 len=0xe
+[05:01:45Z]     TX-BODY len=0xe 4f4b403078343030303030300000
+[05:01:45Z]     RX-HDR dt=1 len=0x3
+[05:01:45Z]     RX-BODY len=0x3 4f4b00
+[05:01:45Z]     TX-HDR dt=1 len=0x8
+[05:01:45Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:45Z]     RX-HDR dt=1 len=0x3
+[05:01:45Z]     RX-BODY len=0x3 4f4b00
+[05:01:45Z]     TX-HDR dt=1 len=0x200000
+[05:01:45Z]     TX-BODY len=0x200000 'VNDRBOOT\x04\x00\x00\x00\x00\x10\x00\x00\x00\x00\x00@\x00\x00�fL�\x14\x02bootopt=64S3,32N2,64N2\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:45Z]     RX-HDR dt=1 len=0x7
+[05:01:45Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:45Z]     upload: 0x200000/0x4000000 (3%)
+[05:01:45Z]     TX-HDR dt=1 len=0x8
+[05:01:45Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:45Z]     RX-HDR dt=1 len=0x3
+[05:01:45Z]     RX-BODY len=0x3 4f4b00
+[05:01:45Z]     TX-HDR dt=1 len=0x200000
+[05:01:45Z]     TX-BODY len=0x200000 "\x07�'�\tpO@��C\x00��N\x01t5@O\x00�G�\\0\x03\x16kd\x00\x00h�@�\x07\x00qT-�\x00\x0c\x00T�s\x00q��\x08�3\x00q\x012\x00T�h+\x12C�\x00@�4\x01�\x00\x02\x10��\x19\x12\x11�-\x01����\x1b��'@��\x10\x127�-\x00<\x01\x00��@k)\x00��s@a�}ӬS��\x03\n�y2\x01��.\x00�@\x01 �+�\x05`\x14��?\x00��S@�\x03\x1b��\x00\x00�\x00@(�\x00�T�@\x053\x01�4\x03��\x13@��"... (+2096972B)
+[05:01:45Z]     RX-HDR dt=1 len=0x7
+[05:01:45Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:45Z]     TX-HDR dt=1 len=0x8
+[05:01:45Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:45Z]     RX-HDR dt=1 len=0x3
+[05:01:45Z]     RX-BODY len=0x3 4f4b00
+[05:01:45Z]     TX-HDR dt=1 len=0x200000
+[05:01:45Z]     TX-BODY len=0x200000 '�@�$\x0fX~\t\x0cL�\x08�z�\x08��\x12�\x02\x08\x0b\x1f\x11\x00q�&h\x06\\T\x10�\\T)ih��\x07t�\x00�+�\x02��\x17@�(��R�\x00�r\x7f\x00\x08k\\�&a@�!&�\x03�F\x16.�U\x08`\x1b\x11\x14`�p\x06�R\x7f\n\x00�}\x00\x10\x0cf\x7f\x06\x00�A\x06�\x0b/�\x06 P\x03D�\x05\x00�\x1cP\x13��}\x01\x00�\x03<�\x0e��\x0c�[\x02P�\x0f\x0c\x7f\x04\x0f��\t/���\x0c\x00$\x00\x00D\x19\x0e@�\x1f\x13�+\n\x00�h\x04|�\x04'... (+2096972B)
+[05:01:45Z]     RX-HDR dt=1 len=0x7
+[05:01:45Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:45Z]     TX-HDR dt=1 len=0x8
+[05:01:45Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:45Z]     RX-HDR dt=1 len=0x3
+[05:01:45Z]     RX-BODY len=0x3 4f4b00
+[05:01:45Z]     TX-HDR dt=1 len=0x200000
+[05:01:45Z]     TX-BODY len=0x200000 '\x00\x12\x04\x1b\\�\t\x13�\x04\x0c�\x01\x13�\x04\x1f\\\x00\x12\x04\x1b\\�\t\x13�\x04\x0c�\x01\x13�\x04\x1f\\�\x04\x04\x1b]�\x06\x13�\x04\x1b]�\x04\x13�\x04\x1f]�\x04\x04\x1b]�\x10\x13�\x04\x1b]`\x0c\x13�\x04\x1f]�\r\x04\x1b]�\x00\x13�\x04\x1b]�\x02\x13�\x04\x1f]�\r\x04\x1b]`\x06\x13�\x04\x1b]`\x0c\x13�\x04\x1f]�\r\x04\x0cx\x00\x13�\x04\x1b]�\x1f\x13�\x04\x1f]�\x04\x04\x1b]�\t\x13��\x04\x1b]`\x12\x13�\x04\x1f]�\x04\x04\x1b](\x14\x13��\x04\x1b](\x08'... (+2096972B)
+[05:01:45Z]     RX-HDR dt=1 len=0x7
+[05:01:45Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:45Z]     upload: 0x800000/0x4000000 (12%)
+[05:01:45Z]     TX-HDR dt=1 len=0x8
+[05:01:45Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:45Z]     RX-HDR dt=1 len=0x3
+[05:01:45Z]     RX-BODY len=0x3 4f4b00
+[05:01:45Z]     TX-HDR dt=1 len=0x200000
+[05:01:45Z]     TX-BODY len=0x200000 '\x04H\x15\x1b�@5\x13#H\x03\x1b��,\x13 \x00\x03\x1b��\x0e\x13\x1e�\x02\x1b��-\x13\x1b�\x04\x1b��\x05\x13\x19�\x07\x1b�`\x03\x13\x16�\x04\x0b\x18\x00#�- \x01\x1b��\x10\x13*\x10\x08\x1b��L\x13(\x10\x08\x1b��"\x13%�\x07\x1b�\x18\x03\x13#\x08\x07\x1b�8\x01\x13 H\x0f\x1b�x-\x13\x1e\x18\x06\x1b�`\x1e\x04P\n\x1b��\x05\x13\x18�\x04\x1b��\x02\x13\x16�\x04\x1b��\t\x13\x1f�\x01\x0b�\x01#�-�\x03\x1b�p\x11\x13*\x18\x03\x1b�X\x08\x13\'H\x00\x1b��(\x13%(\x02\x1b��\x0f\x13"(\x02\x1b�'... (+2096972B)
+[05:01:45Z]     RX-HDR dt=1 len=0x7
+[05:01:45Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:45Z]     TX-HDR dt=1 len=0x8
+[05:01:45Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:45Z]     RX-HDR dt=1 len=0x3
+[05:01:45Z]     RX-BODY len=0x3 4f4b00
+[05:01:45Z]     TX-HDR dt=1 len=0x200000
+[05:01:45Z]     TX-BODY len=0x200000 '�uRjfuv\x07z�\\T\x1b�&��\\&y9���H��u�Kfݯ��ش v��#��\x01|\x11��µ�\x0b�qK���K���9�\x02���\x1d�����ݽ�\x19�O��5�\x1d�t(\x15��\x16ys�&�\x11��\x7fS�wأz�{6�\x0c��\x0b����:���O��\x19��t\x0e����\x0f�V�>�\x05�\x13睤1\x11��Θ�w�}�̮\x1cD;QM��\x07���J��+`�'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '3���2���3�O�l� p�\x18o��Vs�W%\x01z�%��\u05fb��\x1b�*F��\x1e�H\x08�BR\x18}y�Џ�+s��ՅV\x01A���K\\y�$��+\x7f�kEe�\x1e�H�@���\x12�����\x00\n��/\n�\x0f��!�`n��\x18US�5����=<�=�ߕU�v�c�\n\x05���%\x1557��*�����\x08�P\x0b\x04s��7�?\x17[�>\x1d\x19�A��\ue9bd�5'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     upload: 0xe00000/0x4000000 (21%)
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '�5�\x1a��9����\x03\x00j\x16�����U~V�)M��yw�\x15K�a�rͽ�M3\x00(������[��gt�l�9������e^��H�5C\x17,���/�?\x1eo���#�G\x16���_.��vu�B���\x0b̝[�\x00_��OO\r"\'w�2�~!��r�~��v�\x13}��$\':r*���\x1eYT~lt�e�]��j�a�1�|�\x19�%G{\x0b�\x1b��G�'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 'X���\x15��I�]��\x1e�V��nV���ӹ&����\x1e�d�B\x06�%m�4�x���K���\x19v)���;\t:\x15���=���\x03+\x014�Y��e�\x124뒳\x05\n\x1dz%y�L9\x11us�\x07�:Ug��(#z�6�P�^W����x�X$:�/\x1eA\nX7Վ�S�<�fE�5^�\x17��1~�vZ��0��X\x18}�ϑ�\x1e�\x1c��,�\x1b=\x02�k�'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 'Dn�P�Q%�~��\x07`\x11\x14Ѯ�1\x1f\ro�t�\x05TI\x12����C��\x1a�R\x1d?\\\x0c[���\r�\\=r�k�B����ҹJ�!��c\x00�\x02�,J�5����ȭ\x12�8�T|\x13�iX\x11sN��E��G8���>~�N�FGx��c0�\x11����]E�4r��\r�[%�Q�P�(/�Z�1_���^�ۓ\x0f���.�^�U�(ʇ+��ڇ��Yy'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     upload: 0x1400000/0x4000000 (31%)
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 "h\x1e�q).val()5\x12$);G�\x02�\x0f\x12hn\x04\x00N\x1d\x00�\x06 ri�O\x02�H@s);\n|V\x01�\x15\x00\x0b\x1b\x10 �\x04\x11Cn\x0b\x13s.�!Bui\x0e\x03�H\x12T\x16\x0c1Cap�\x02\x11pJ�0god�N0Tag�\x02!Ad�\x16\x12bտ\x11R�E\x00[�\x00W\x0f\x03!�\x02�@0&LiS\x01@nwe \x13\x03\x12C�\x1brJudaism�\x0c\x00[\x11\x00�\x06\x01�\x18\x10 ݼ\x00�\x00!un�\r\x016\\!',}\x02#"... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 'SA�\x14h|B\x14�;τO��\x03��\x00\x06\x00��h|\x13�|�\x02�M\x02�\x0b�L�\x03�v^\x00�t|\n\x03��%_C�N\x12��\x05\x02�y!�.�\x05)U\x03x\x0c\x02�y"�\x16\x004\x13\x03�1\x00��%a\x16P3$�\x048"2�< �1 ��<\x06�\x084�c�\x1d��@\x1e�\x06@�\x07�RȀ\x13��\x0c\x13!d\x02$tMd�\x02\x040W�g\x03��\x10�\x04�"��D\x01\x14\x12D\x01\x13\x06D\x01\x13\x06D\x01\x01Ԉ\x02D\x01�\x07'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '\r\x01\x07\n+\x03\x07\n\x05\x07\x08\nD\x03\t\n�\x01�\n�\x00\x04\x00\x11\x03\x05\x00p\x01\x06\x00)\x01\x07\x00\x19\x03�\x00�\x03\x07\x00�\x01\x08\x00.\x02\x0b\x00i\x00\x0c\x00�\x00\x0e\x00�\x01\x0f\x00f\x00�\x00K\x00�\n�\x03\x08\x00m\x03�\x00�\x02�\x0b!\x01\n\x0b�\x00�\x0b�\x00�\x0b1\x02�\x00H\x06�\x0b�\x02�\x00�\x05\t\x0b�\x00�\x0b�\x01\x05\n�<\x1c�\x05\x00\x07\n�\x00\x08\n[\x01�\n\t\x01\x07\x00�\x03\x0b\x00��\x18�I\x02\r\x00"\x00\x0e\x00�\x01�\x00-\x00\x07\nk\x04�\n�\x05�\x0b�\x00\x07\x00x\x06\t\x00'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     upload: 0x1a00000/0x4000000 (40%)
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '(\x08\x13Ex\x03\x13\x02�\x13\x13`\x18\n\x1e\x02(&\x01H\x08\x1ac\x18\x00*r=�%*<`�%*qa�%*aK�%*\x15?�%*�S�%*Qi�%*Bg�%*x=�%*Lg�%* c�%*Zi�%*�F�%\x0c�\x00*�L\x18\x00*4C�\x00*7A�\x00*=A�\x00*:C�\x00*�[�\x00*�=�\x00*�[�\x00*�U�\x00*�[�\x00\x1bY�\x00*�l@&*�U@&*\x1a9@&*\x00M@&*4O@&*\x1c?@&*\x03Q'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '\t��\x0e\x0b�\x0f@\x00\x0e\x1el��\x0e\x1c�\x0f�\x00\x14\x0e�\x11\nM\x00\x0f��\x11\x0eˍ\tC\x00\x0fT\x01\x10\x0f~\x00\x05\x0fv\x00\x13\t9\x0b\x0c\x17\x00\x0f<\x00\x03\x0e�;\x02=\x00\x0f\t�\x12\tD�\x06(�\x0f,\x00\x0b\x07\x0c\x0c\t\x14\x00\x0f6\x00\x06\x0fK�\x01\x0ee�\x0f�\x01\x06\x0fW�\x0c\x0fy�\n\x0fR\x00\x06\x05\x19E\x06\x1a�\x0f,\x00\x0b\x0e�\x00\x0c\x19\x00\x0f@\x00\x0b\x0b6\x01\x05\x14\x00\x0f6\x00\x06\n}�\x0b��\x0f6\x00\x07\x1er*%\x0e��\x0f�\x00\x06\x0f��\x07\x0e��\x0f�\x02\t\n��\x08��'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '\x00\x14\x1f  \x00\x0c\t&�\x06\x0e\x00\x0cP\x01\x1c\x087\x00\x1a@\x00\x02\x1e \x17\x00\nQ\x00\x1f\x10I\x00\x04�\x06\x12\t�\x1b$\x0e\x00#\x181\x07\x18\x18\x18\x00\x00\x11:h]\t��\x00��#!\x00\x13l�|\x0es�\x00\x18��%(\x00\x14\x187777\x1d\x1f"6�\x00!\x13\x15��/\x18\x00\x01\x00@0\x1c+0���9\x1f9999*,9/\x00%-\x01\x00\x02\x10\r\x05\x00�\x01\x13\x00#\x1d~~~~\' ~)\x00"&r\x01\x00\x10\x0c\x05\x000\x11\x00%\x01\x00�\x02\x13\x15\x18&%\x1d\x00\x14\x14\x10\x16\x18\x14\x14\x14\x14'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     upload: 0x2000000/0x4000000 (50%)
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '\x14��<\x00#\x107H\x19\x1f�<\x00#\x10Y�\x00\x1f�<\x00#\x10c�\x00\x1f�<\x00\x0f\x17.<\x00\x13+T\x10oo\x06\x00\x14��(v#o�\x06\x00\x14H״\x00#"�\x06Lr"j\x17\x18\x086@\x10�\x0cv\x1e\x01H\x1a\x13��\x0b"�\x07\x10\x03"�\x07�""j\x00�"*�\x07x\x08\x1b��\x0b\x00��\r�$\x12+d\x03\x13�T\x00\x13�\x08\x00\'�\x07�\n\x10\x00��\x0f\x10X\'5�\'\x03D\x12\x13�`\x00\x13�\x08\x00\x13�\x08\x00/�\x07`\x00\x03\x1f\x7f`\x00\x11\x16$`\x00&�\x07�\x0e\x00\x00'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     upload: 0x2800000/0x4000000 (62%)
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     upload: 0x2e00000/0x4000000 (71%)
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:46Z]     RX-HDR dt=1 len=0x7
+[05:01:46Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:46Z]     TX-HDR dt=1 len=0x8
+[05:01:46Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:46Z]     RX-HDR dt=1 len=0x3
+[05:01:46Z]     RX-BODY len=0x3 4f4b00
+[05:01:46Z]     TX-HDR dt=1 len=0x200000
+[05:01:46Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:47Z]     RX-HDR dt=1 len=0x7
+[05:01:47Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:47Z]     TX-HDR dt=1 len=0x8
+[05:01:47Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:47Z]     RX-HDR dt=1 len=0x3
+[05:01:47Z]     RX-BODY len=0x3 4f4b00
+[05:01:47Z]     TX-HDR dt=1 len=0x200000
+[05:01:47Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:47Z]     RX-HDR dt=1 len=0x7
+[05:01:47Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:47Z]     upload: 0x3400000/0x4000000 (81%)
+[05:01:47Z]     TX-HDR dt=1 len=0x8
+[05:01:47Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:47Z]     RX-HDR dt=1 len=0x3
+[05:01:47Z]     RX-BODY len=0x3 4f4b00
+[05:01:47Z]     TX-HDR dt=1 len=0x200000
+[05:01:47Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:47Z]     RX-HDR dt=1 len=0x7
+[05:01:47Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:47Z]     TX-HDR dt=1 len=0x8
+[05:01:47Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:47Z]     RX-HDR dt=1 len=0x3
+[05:01:47Z]     RX-BODY len=0x3 4f4b00
+[05:01:47Z]     TX-HDR dt=1 len=0x200000
+[05:01:47Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:47Z]     RX-HDR dt=1 len=0x7
+[05:01:47Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:47Z]     TX-HDR dt=1 len=0x8
+[05:01:47Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:47Z]     RX-HDR dt=1 len=0x3
+[05:01:47Z]     RX-BODY len=0x3 4f4b00
+[05:01:47Z]     TX-HDR dt=1 len=0x200000
+[05:01:47Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:47Z]     RX-HDR dt=1 len=0x7
+[05:01:47Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:47Z]     upload: 0x3a00000/0x4000000 (90%)
+[05:01:47Z]     TX-HDR dt=1 len=0x8
+[05:01:47Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:47Z]     RX-HDR dt=1 len=0x3
+[05:01:47Z]     RX-BODY len=0x3 4f4b00
+[05:01:47Z]     TX-HDR dt=1 len=0x200000
+[05:01:47Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:47Z]     RX-HDR dt=1 len=0x7
+[05:01:47Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:47Z]     TX-HDR dt=1 len=0x8
+[05:01:47Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:47Z]     RX-HDR dt=1 len=0x3
+[05:01:47Z]     RX-BODY len=0x3 4f4b00
+[05:01:47Z]     TX-HDR dt=1 len=0x200000
+[05:01:47Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:47Z]     RX-HDR dt=1 len=0x7
+[05:01:47Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:47Z]     TX-HDR dt=1 len=0x8
+[05:01:47Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:47Z]     RX-HDR dt=1 len=0x3
+[05:01:47Z]     RX-BODY len=0x3 4f4b00
+[05:01:47Z]     TX-HDR dt=1 len=0x200000
+[05:01:47Z]     TX-BODY len=0x200000 '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'... (+2096972B)
+[05:01:47Z]     RX-HDR dt=1 len=0x7
+[05:01:47Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:47Z]     upload: 0x4000000/0x4000000 (100%)
+[05:01:47Z]     RX-HDR dt=1 len=0x95
+[05:01:47Z]     RX-BODY len=0x95 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a454e443c2f636f6d6d616e643e3c6172673e3c726573756c743e4f4b3c2f726573756c743e3c6d6573736167653e3c2f6d6573736167653e3c2f6172673e3c2f686f73743e00
+[05:01:47Z]     upload: post-data frame cmd='CMD:END' result='OK'
+[05:01:47Z]     TX-HDR dt=1 len=0x4
+[05:01:47Z]     TX-BODY len=0x4 4f4b0000
+[05:01:47Z]     RX-HDR dt=1 len=0x66
+[05:01:47Z]     RX-BODY len=0x66 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a53544152543c2f636f6d6d616e643e3c2f686f73743e00
+[05:01:47Z]     TX-HDR dt=1 len=0x4
+[05:01:47Z]     TX-BODY len=0x4 4f4b0000
+[05:01:47Z]     write: upload_stream_noraw -> True
+[05:01:47Z] [+] flashed vendor_boot_a
+[05:01:47Z]     [dtbo_a] dtbo.img addr=0x2c900000 part_bytes=0xcbb0 sha256=d05e2f4e1b5c789aaa62e2756dd875eb00e31e3a76905f2931b4ea9a59186684
+[05:01:47Z]     write: part=UFS-LUA2 addr=0x2c900000 length=0xcc00 (storage_len=0xcc00)
+[05:01:47Z]     TX-HDR dt=1 len=0xde
+[05:01:47Z]     TX-BODY len=0xde '<?xml version="1.0" encoding="utf-8"?><da><version>1.0</version><command>CMD:WRITE-FLASH</command><arg><partition>UFS-LUA2</partition><offset>0x2c900000</offset><source_file>MEM://'... (+42B)
+[05:01:47Z]     RX-HDR dt=1 len=0x3
+[05:01:47Z]     RX-BODY len=0x3 4f4b00
+[05:01:47Z]     RX-HDR dt=1 len=0xbf
+[05:01:47Z]     RX-BODY len=0xbf '<?xml version="1.0" encoding="utf-8"?><host><version>1.0</version><command>CMD:FILE-SYS-OPERATION</command><arg><key>FILE-SIZE</key><file_path>MEM://0x8000000:0xcc00</file_path></a'... (+11B)
+[05:01:47Z]     TX-HDR dt=1 len=0x4
+[05:01:47Z]     TX-BODY len=0x4 4f4b0000
+[05:01:47Z]     write: first resp cmd='CMD:FILE-SYS-OPERATION' type=FileSysOp
+[05:01:47Z]     TX-HDR dt=1 len=0xb
+[05:01:47Z]     TX-BODY len=0xb 4f4b403078636330300000
+[05:01:47Z]     RX-HDR dt=1 len=0x96
+[05:01:47Z]     RX-BODY len=0x96 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a50524f47524553532d5245504f52543c2f636f6d6d616e643e3c6172673e3c6d6573736167653e5546532d4c5541323c2f6d6573736167653e3c2f6172673e3c2f686f73743e00
+[05:01:47Z]     TX-HDR dt=1 len=0x4
+[05:01:47Z]     TX-BODY len=0x4 4f4b0000
+[05:01:47Z]     RX-HDR dt=1 len=0x11
+[05:01:47Z]     RX-BODY len=0x11 4f4b2150524f4752455353403130304000
+[05:01:47Z]     TX-HDR dt=1 len=0x4
+[05:01:47Z]     TX-BODY len=0x4 4f4b0000
+[05:01:47Z]     RX-HDR dt=1 len=0x7
+[05:01:47Z]     RX-BODY len=0x7 4f4b21454f5400
+[05:01:47Z]     TX-HDR dt=1 len=0x4
+[05:01:47Z]     TX-BODY len=0x4 4f4b0000
+[05:01:47Z]     RX-HDR dt=1 len=0x101
+[05:01:47Z]     RX-BODY len=0x101 '<?xml version="1.0" encoding="utf-8"?><host><version>1.0</version><command>CMD:DOWNLOAD-FILE</command><arg><checksum>CHK_NO</checksum><info>UFS-LUA2</info><source_file>MEM://0x8000'... (+77B)
+[05:01:47Z]     TX-HDR dt=1 len=0x4
+[05:01:47Z]     TX-BODY len=0x4 4f4b0000
+[05:01:47Z]     write: second resp cmd='CMD:DOWNLOAD-FILE' type=DwnFile
+[05:01:47Z]     upload: length=0xcc00 packet_length=0x200000 src=MEM://0x8000000:0xcc00
+[05:01:47Z]     TX-HDR dt=1 len=0xb
+[05:01:47Z]     TX-BODY len=0xb 4f4b403078636330300000
+[05:01:47Z]     RX-HDR dt=1 len=0x3
+[05:01:47Z]     RX-BODY len=0x3 4f4b00
+[05:01:47Z]     TX-HDR dt=1 len=0x8
+[05:01:47Z]     TX-BODY len=0x8 4f4b403078300000
+[05:01:47Z]     RX-HDR dt=1 len=0x3
+[05:01:47Z]     RX-BODY len=0x3 4f4b00
+[05:01:47Z]     TX-HDR dt=1 len=0xcc00
+[05:01:47Z]     TX-BODY len=0xcc00 '\u05f7�\x1e\x00\x00��\x00\x00\x00 \x00\x00\x00 \x00\x00\x00\x01\x00\x00\x00 \x00\x00\x08\x00\x00\x00\x00\x00\x00\x00��\x00\x00\x00@\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00�\r��\x00\x00��\x00\x00\x008\x00\x00�0\x00\x00\x00(\x00\x00\x00\x11\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x19�\x00\x00��\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x01fragment@0\x00\x00\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x00����\x00\x00\x00\x01__overlay__\x00\x00\x00\x00\x01'... (+52044B)
+[05:01:47Z]     RX-HDR dt=1 len=0x7
+[05:01:47Z]     RX-BODY len=0x7 4f4b4030783000
+[05:01:47Z]     upload: 0xcc00/0xcc00 (100%)
+[05:01:47Z]     RX-HDR dt=1 len=0x95
+[05:01:47Z]     RX-BODY len=0x95 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a454e443c2f636f6d6d616e643e3c6172673e3c726573756c743e4f4b3c2f726573756c743e3c6d6573736167653e3c2f6d6573736167653e3c2f6172673e3c2f686f73743e00
+[05:01:47Z]     upload: post-data frame cmd='CMD:END' result='OK'
+[05:01:47Z]     TX-HDR dt=1 len=0x4
+[05:01:47Z]     TX-BODY len=0x4 4f4b0000
+[05:01:47Z]     RX-HDR dt=1 len=0x66
+[05:01:47Z]     RX-BODY len=0x66 3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d227574662d38223f3e3c686f73743e3c76657273696f6e3e312e303c2f76657273696f6e3e3c636f6d6d616e643e434d443a53544152543c2f636f6d6d616e643e3c2f686f73743e00
+[05:01:47Z]     TX-HDR dt=1 len=0x4
+[05:01:47Z]     TX-BODY len=0x4 4f4b0000
+[05:01:47Z]     write: upload_stream_noraw -> True
+[05:01:47Z] [+] flashed dtbo_a
+[05:01:47Z] [+] restore writes complete (misc + boot_a/vendor_boot_a/dtbo_a)
+[05:01:47Z] [+] SUCCESS

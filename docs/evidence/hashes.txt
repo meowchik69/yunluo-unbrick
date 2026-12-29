@@ -1,0 +1,23 @@
+# SHA-256 hashes of artifacts referenced in this repository
+
+# Token packages (included in assets/)
+37e193785af5027c4aac0f1099607bc86dd92599912b4f376f8e53b6cc94f6ec  assets/tokpkg_sub7_final.bin
+a7ac155ed70b9ffcca30b67463460b01e62cd608b685273dd3e3f1d05fbee19b  assets/tokpkg_sub7_ver2.bin
+
+# Stock firmware inputs (NOT included; supply your own OS1.0.9.0.ULYMIXM package)
+98e5851bce5271c1fab4be5ab40bc04e98d00dd2aa311eb78ef2d4a70e159a89  images/download_agent/DA_BR.bin
+f75f4387b279e27271cbf9c038837dd73620c75870bcf76bb56c1fc51f1f6c34  images/download_agent/auth_sv5.auth
+dd8fcf4f2e664d022e22c5d745bcb25d59dd2a9f19b855402c5a4215b07b96ce  images/boot.img
+c75216615680b055836c48395fa7de51fd232ce59e91e26aca59eab9927c6308  images/vendor_boot.img
+d05e2f4e1b5c789aaa62e2756dd875eb00e31e3a76905f2931b4ea9a59186684  images/dtbo.img
+
+# Derived exploit constants
+286ff0eddba719a62ed578254130e69e38e94c5e6e4ce66d328d7c99b32693a5  DA1 region (0x610c0 bytes, incl. 0x100 sig)
+8bef4c57d34a67da6a0a068bf2f6697d0a20ccd53db8ac27e75916879da33d2b  DA2 body (0x50b60 bytes, original)
+5f12a56f7e0cb521d7603c42639eaa4a4eba75ea10ed2492392401a78dcdd1c1  DA2 body patched (offset 0x29858 01->00)
+12007af748149dd57951f35abc262722a103db30f553c0a703f79692adb7dd28  fixed DA1 stub (100 bytes)
+1d24c69b291b7a737d358e0dfdc02a357aca6aa6ebb02c13d6fd17dcde0f95a6  staged blob = stub + digest@0x80 (160 bytes)
+1ccd114fcac091fc942de45d456aa33b01a4bc368ddd498ee8282933ee929ba3  DRAM-REPAIR payload (76 bytes)
+
+# Live run evidence
+00ab3d1b8ff127d6beb9c16e7558d51c9665aebf655a37b07e79f3d0183da4cb  misc head backup (4096 bytes, not included)

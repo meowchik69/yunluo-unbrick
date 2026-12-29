@@ -1,0 +1,8 @@
+.venv/
+third_party/mtkclient/
+logs/
+__pycache__/
+*.pyc
+yunluo_global_images_*/
+*.log
+!docs/evidence/*.log

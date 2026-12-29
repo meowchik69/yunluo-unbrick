@@ -1,0 +1,8 @@
+pyusb>=1.2.1
+pycryptodome>=3.19
+pycryptodomex>=3.19
+pyserial>=3.5
+colorama>=0.4
+capstone>=5.0
+keystone-engine>=0.9.2
+mfusepy>=3.2
