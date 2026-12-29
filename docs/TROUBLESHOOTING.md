@@ -34,6 +34,17 @@ Precondition failure messages for `EFUSE_60`/`EFUSE_130` abort before consuming
 the one-shot `0xE0`. Do not override with `--force-brom` unless the eFuse values
 match a known yunluo variant.
 
+## Where to get the stock firmware files
+
+You need the **Fastboot ROM** for `yunluo` build
+`OS1.0.9.0.ULYMIXM_14.0` (`yunluo_global_images_OS1.0.9.0.ULYMIXM_14.0_*.tgz`).
+A Recovery ROM does not contain the needed `download_agent/` files and
+scatter. Common sources are Xiaomi Firmware Updater, MiFirm mirrors, or the
+official-firmware links in the device's 4PDA thread. After extracting the
+archive, verify `images/download_agent/DA_BR.bin` and `auth_sv5.auth` against
+the SHA-256 values in `docs/evidence/hashes.txt`; a different build has a
+different `DA_BR.bin` and is not supported by the fixed exploit addresses.
+
 ## Wrong DA_BR.bin / hwcode mismatch
 
 The exploit addresses are specific to the stock

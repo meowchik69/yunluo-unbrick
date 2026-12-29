@@ -75,7 +75,24 @@ requirements.txt
     (SHA-256 `f75f4387…6c34`)
   - `images/MT6789_Android_scatter.xml`
   - `images/boot.img`, `images/vendor_boot.img`, `images/dtbo.img`
-- The firmware is **not** redistributed here.
+- The firmware is **not** redistributed here. Use the **Fastboot ROM**
+  (`yunluo_global_images_OS1.0.9.0.ULYMIXM_14.0_*.tgz`, typically ~6+ GB),
+  not the Recovery ROM. Obtain it from the official/community firmware
+  archives (e.g. Xiaomi Firmware Updater, MiFirm, or the stock-firmware section
+  of your device's 4PDA thread), extract it and verify:
+
+  ```bash
+  tar -xf yunluo_global_images_OS1.0.9.0.ULYMIXM_14.0_*.tgz
+  sha256sum yunluo_global_images_OS1.0.9.0.ULYMIXM_14.0/images/download_agent/DA_BR.bin
+  # must be 98e5851bce5271c1fab4be5ab40bc04e98d00dd2aa311eb78ef2d4a70e159a89
+  sha256sum yunluo_global_images_OS1.0.9.0.ULYMIXM_14.0/images/download_agent/auth_sv5.auth
+  # must be f75f4387b279e27271cbf9c038837dd73620c75870bcf76bb56c1fc51f1f6c34
+  ```
+
+  Only the `images/download_agent/DA_BR.bin`, `auth_sv5.auth`,
+  `images/MT6789_Android_scatter.xml`, `images/boot.img`,
+  `images/vendor_boot.img` and `images/dtbo.img` files are read from it.
+- `mtkclient` and Python packages are fetched automatically by `./setup.sh`.
 
 ## Setup
 
